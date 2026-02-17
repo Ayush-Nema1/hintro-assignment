@@ -1,0 +1,15 @@
+.sidebar {
+  width: 220px;
+  background: #0f172a;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar button {
+  background: #334155;
+  border: none;
+  padding: 10px;
+  color: white;
+}

@@ -1,0 +1,84 @@
+.mytasks-container {
+  padding: 40px;
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+.mytasks-header h2 {
+  font-size: 24px;
+  color: #1F2933;
+  margin-bottom: 25px;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-card {
+  background: white;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+.task-info h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #1F2933;
+}
+
+.task-info p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6B7280;
+}
+
+
+.task-card.overdue {
+  border-left: 4px solid #DC2626;
+}
+
+
+
+.done-btn {
+  background: #2F5D62;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.done-btn:hover {
+  background: #24484C;
+}
+
+.done-label {
+  font-size: 13px;
+  color: #16A34A;
+  font-weight: 500;
+}
+.board-columns {
+  display: flex;
+  gap: 20px;
+}
+
+.column {
+  flex: 1;
+  background: #f3f4f6;
+  padding: 16px;
+  border-radius: 10px;
+  min-height: 400px;
+}
+

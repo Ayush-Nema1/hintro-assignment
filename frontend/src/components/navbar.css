@@ -1,0 +1,45 @@
+.navbar {
+  background: #0f172a;
+  color: white;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logo {
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right span {
+  cursor: pointer;
+  font-size: 15px;
+  color: #cbd5e1;
+  transition: 0.2s ease;
+}
+
+.navbar-right span:hover {
+  color: white;
+}
+
+.navbar-right .active {
+  color: white;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 4px;
+}
+
+.logout-btn {
+  background: #ef4444;
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 6px;
+}
