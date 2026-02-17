@@ -2,24 +2,26 @@
 
 A full-stack real-time task management system built with the MERN stack.
 
-This application allows teams to create boards, manage tasks across lists, assign users, set deadlines, and collaborate in real-time.
+This application enables multiple users to create boards, manage tasks across lists, assign tasks, set deadlines, and collaborate in real-time.
 
 ---
 
-## Multi-User Testing
+## Multi-User Testing Guide
 
-This project is designed for a real-time collaborative multi-user environment.
+This project supports real-time collaboration.
 
-To fully experience the collaborative features:
+To test multi-user functionality:
 
-1. Before logging in, remove any existing authentication token from localStorage, or use an Incognito/Private window.
-2. Open the application in two different browsers (for example, Chrome and Edge), or open one normal window and one Incognito/Private window.
-3. Register two separate user accounts (one in each session).
-4. Create tasks and assign them between users.
-5. Move tasks across lists (Todo, In Progress, Done).
-6. Observe real-time updates reflected instantly across both sessions via Socket.io.
+1. Open the application in two different browsers (e.g., Chrome and Edge), or use one normal window and one Incognito/Private window.
+2. Register two separate user accounts.
+3. Log in with both users.
+4. Create boards and tasks.
+5. Assign tasks between users.
+6. Move tasks across lists (Todo, In Progress, Done).
+7. Observe real-time updates reflected instantly across both sessions using Socket.io.
 
-Using separate browsers or clearing localStorage ensures authentication tokens are not shared between sessions.
+Note:
+This project uses a local MongoDB instance. Users must register manually when running the project locally.
 
 ---
 
@@ -44,7 +46,8 @@ Backend:
 ## Features Implemented
 
 ### Authentication
-- User signup and login
+- User signup
+- User login
 - JWT-based protected routes
 - Token stored in localStorage
 
@@ -65,15 +68,15 @@ Backend:
 ### Drag and Drop
 - Tasks can be moved across lists using drag and drop
 - Implemented using dnd-kit
-- Backend updates on drop
+- Backend updates triggered on drop
 
 ### My Tasks View
-- Displays only tasks assigned to logged-in user
+- Displays only tasks assigned to the logged-in user
 - Tasks can be updated directly from this view
 
 ### Real-Time Updates
 - Socket.io integration
-- Task creation, movement, and deletion sync across users instantly
+- Task creation, movement, and deletion sync across connected users instantly
 
 ### Permission Control
 - Only task creator can delete a task
@@ -83,13 +86,115 @@ Backend:
 ## Architecture Overview
 
 ### Backend Structure
-- MVC pattern
-- Separate models:
+
+- MVC architecture
+- Models:
   - User
   - Board
   - Task
 - JWT middleware for route protection
-- Socket server integrated with Express
+- Socket.io integrated with Express
+- Each board operates as a real-time room
+
+### Frontend Structure
+
+# Task Collaboration Platform
+
+A full-stack real-time task management system built with the MERN stack.
+
+This application enables multiple users to create boards, manage tasks across lists, assign tasks, set deadlines, and collaborate in real-time.
+
+---
+
+## Multi-User Testing Guide
+
+This project supports real-time collaboration.
+
+To test multi-user functionality:
+
+1. Open the application in two different browsers (e.g., Chrome and Edge), or use one normal window and one Incognito/Private window.
+2. Register two separate user accounts.
+3. Log in with both users.
+4. Create boards and tasks.
+5. Assign tasks between users.
+6. Move tasks across lists (Todo, In Progress, Done).
+7. Observe real-time updates reflected instantly across both sessions using Socket.io.
+
+Note:
+This project uses a local MongoDB instance. Users must register manually when running the project locally.
+
+---
+
+## Tech Stack
+
+Frontend:
+- React (Vite)
+- CSS
+- React Router
+- Axios
+- dnd-kit (Drag & Drop)
+
+Backend:
+- Node.js
+- Express
+- MongoDB (Mongoose)
+- JWT Authentication
+- Socket.io (Real-time updates)
+
+---
+
+## Features Implemented
+
+### Authentication
+- User signup
+- User login
+- JWT-based protected routes
+- Token stored in localStorage
+
+### Boards and Lists
+- Create multiple boards
+- Each board contains three lists:
+  - Todo
+  - In Progress
+  - Done
+
+### Task Management
+- Create tasks
+- Assign tasks to users
+- Set deadlines
+- Delete tasks (only by creator)
+- Move tasks between lists
+
+### Drag and Drop
+- Tasks can be moved across lists using drag and drop
+- Implemented using dnd-kit
+- Backend updates triggered on drop
+
+### My Tasks View
+- Displays only tasks assigned to the logged-in user
+- Tasks can be updated directly from this view
+
+### Real-Time Updates
+- Socket.io integration
+- Task creation, movement, and deletion sync across connected users instantly
+
+### Permission Control
+- Only task creator can delete a task
+
+---
+
+## Architecture Overview
+
+### Backend Structure
+
+- MVC architecture
+- Models:
+  - User
+  - Board
+  - Task
+- JWT middleware for route protection
+- Socket.io integrated with Express
+- Each board operates as a real-time room
 
 ### Frontend Structure
 
@@ -99,15 +204,17 @@ src/
 ├── api/
 ├── socket.js
 
+
 - Layout component wraps protected routes
-- State managed using React hooks
-- Clean separation between Board and MyTasks views
+- React Hooks used for state management
+- Board and MyTasks views separated for clarity
 
 ---
 
 ## Database Design
 
 Task Model includes:
+
 - title
 - boardId
 - assignedTo
@@ -121,30 +228,31 @@ Task Model includes:
 ## Running Locally
 
 ### Prerequisites
-- Ensure MongoDB is installed and running locally.
-- This project uses a local MongoDB instance by default.
+
+- Node.js installed
+- MongoDB installed and running locally
+
+---
 
 ### Clone Repository
 
 git clone https://github.com/Ayush-Nema1/hintro-assignment.git
 
+
 ---
 
 ### Backend Setup
-
 cd backend
 npm install
 
 Create a `.env` file inside the backend folder:
-
 MONGODB_URL=mongodb://127.0.0.1:27017/hintro
-JWT_SECRET=your_secure_secret_key
+JWT_SECRET="kldsfjklsdajlsdjglkkjlkghsklfgkl"
 
-For security reasons, actual credentials are not included in this repository.
 
-Run backend:
-
+Start backend:
 nodemon src/index.js
+
 
 Backend runs on:
 http://localhost:5000
@@ -152,33 +260,22 @@ http://localhost:5000
 ---
 
 ### Frontend Setup
-
 cd frontend
 npm install
 npm run dev
+
 
 Frontend runs on:
 http://localhost:5173
 
 ---
 
-## Future Improvements
-
-- Activity tracking per board
-- Task search and filtering
-- Pagination for large boards
-- Role-based permissions
-- UI enhancements and animations
-- Unit and integration testing
-
----
-
 ## Design Decisions
 
-- Used drag-and-drop to improve usability
-- Kept backend modular for scalability
-- Implemented real-time sync to simulate collaborative environment
-- Focused on clean architecture over UI-heavy design
+- Drag-and-drop implemented for intuitive task movement
+- Real-time synchronization achieved using Socket.io rooms
+- Modular backend structure for maintainability
+- Focused on core collaborative functionality within assignment timeframe
 
 ---
 
